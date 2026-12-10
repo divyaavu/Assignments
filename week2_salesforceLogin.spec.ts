@@ -1,0 +1,24 @@
+import {test,expect} from "@playwright/test";
+test("Login to salesforce application", async({page})=>{
+await page.goto("https://orgfarm-b3d66499ef-dev-ed.develop.my.salesforce.com/");
+//await page.goto("https://login.salesforce.com/?login=1");
+await expect(page.getByRole("textbox",{name:"Username"})).toBeVisible();
+await expect(page.getByRole("checkbox",{name:"Remember me"})).toBeVisible();
+await expect(page.getByRole("link",{name:"Forgot Your Password?"})).toBeVisible();
+await page.getByRole("textbox",{name:"Username"}).fill("divya.avudaiappan.cc4c239e25f0@agentforce.com");
+ await page.getByRole("button",{name:"Log In"}).click();
+ await expect(page.getByRole("textbox",{name:"Password"})).toBeVisible();
+ await page.getByRole("textbox",{name:"Password"}).fill("Welcome26$");
+ await  page.getByRole("button",{name:"Log In"}).click();
+ await page.pause();
+ await page.getByRole("button",{name:"Verify"}).click();
+ await expect(page.getByRole("button", { name: "App Launcher" })).toBeVisible();
+  await page.waitForTimeout(5000);
+  await page.getByRole("button", { name: "View profile" }).click();
+  await page.getByRole("link", { name: "Log Out" }).click();
+  await page.getByRole("textbox",{name:"Username"}).fill("divya.avudaiappan.cc4c239e25f0@agentforce.com");
+   await page.getByRole("button",{name:"Log In"}).click();
+   await page.getByRole("textbox",{name:"Password"}).fill("test");
+await  page.getByRole("button",{name:"Log In"}).click();
+await expect(page.getByRole("button", { name: "App Launcher" })).toBeVisible();
+});
